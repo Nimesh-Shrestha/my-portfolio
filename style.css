@@ -1483,3 +1483,9 @@ button {
         transform: none;
     }
 }
+@media (max-width: 768px) {
+  .nav-links { right: 0; transform: translateX(100%); visibility: hidden; }
+  .nav-links.open { transform: none; visibility: visible; }
+}
+.ambient { display: none; }
+html, body { overflow-x: clip; }
