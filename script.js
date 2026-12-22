@@ -27,27 +27,27 @@ document.addEventListener("DOMContentLoaded", () => {
     ).matches;
 
 
-   // ==========================================
-// 2. PRELOADER
-// ==========================================
+    // ==========================================
+    // 2. PRELOADER
+    // ==========================================
 
-const preloader = document.getElementById("preloader");
-
-function hidePreloader() {
-    if (preloader) {
-        preloader.classList.add("hide");
+    function hidePreloader() {
+        if (preloader) {
+            preloader.classList.add("hide");
+        }
     }
-}
 
-// Wait until the page is fully loaded
-if (document.readyState === "complete") {
-    setTimeout(hidePreloader, 3000);
-} else {
-    window.addEventListener("load", () => {
-        setTimeout(hidePreloader, 3000);
-    }, { once: true });
-}
-
+    if (preloader) {
+        if (document.readyState === "complete") {
+            setTimeout(hidePreloader, 3000);
+        } else {
+            window.addEventListener("load", () => {
+                setTimeout(hidePreloader, 3000);
+            }, {
+                once: true
+            });
+        }
+    }
     // ==========================================
     // 3. CUSTOM CURSOR GLOW
     // ==========================================
