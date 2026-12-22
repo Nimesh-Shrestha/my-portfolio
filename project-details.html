@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bus Reservation System | Nimesh Shrestha</title>
+
+    <meta name="description"
+          content="Explore my JavaFX and MySQL Bus Reservation System project, including its workflow, architecture, features and technologies.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --project-accent: #b5ff63;
+            --project-bg: #080b09;
+            --project-card: #111713;
+            --project-border: rgba(255,255,255,.10);
+            --project-muted: #a0aaa2;
+        }
+
+        body {
+            background: var(--project-bg);
+            color: #f5f7f5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .project-page {
+            max-width: 1150px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .project-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--project-border);
+        }
+
+        .project-logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--project-accent);
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: var(--project-accent);
+        }
+
+        .project-hero {
+            padding: 110px 0 75px;
+            max-width: 850px;
+        }
+
+        .project-label {
+            color: var(--project-accent);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .project-hero h1 {
+            font-size: clamp(42px, 7vw, 82px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .project-hero h1 span {
+            color: var(--project-accent);
+        }
+
+        .project-hero p {
+            color: var(--project-muted);
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 720px;
+        }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 9px 15px;
+            border: 1px solid rgba(181,255,99,.35);
+            border-radius: 30px;
+            color: var(--project-accent);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .tech-stack span {
+            padding: 10px 17px;
+            background: var(--project-card);
+            border: 1px solid var(--project-border);
+            border-radius: 5px;
+            font-size: 13px;
+            color: #dce5dd;
+        }
+
+        .project-section {
+            padding: 75px 0;
+            border-top: 1px solid var(--project-border);
+        }
+
+        .section-number {
+            color: var(--project-accent);
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .project-section h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            color: var(--project-muted);
+            line-height: 1.9;
+            max-width: 800px;
+            margin-bottom: 35px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--project-card);
+            padding: 28px;
+            border: 1px solid var(--project-border);
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--project-accent);
+        }
+
+        .info-card h3 {
+            color: var(--project-accent);
+            margin-bottom: 13px;
+            font-size: 18px;
+        }
+
+        .info-card p {
+            color: var(--project-muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* PROJECT WORKFLOW */
+
+        .workflow {
+            display: grid;
+            gap: 15px;
+            max-width: 750px;
+            margin-top: 35px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--project-card);
+            border: 1px solid var(--project-border);
+            border-radius: 9px;
+        }
+
+        .step-number {
+            min-width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--project-accent);
+            color: #101510;
+            font-weight: 800;
+        }
+
+        .workflow-step h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .workflow-step p {
+            color: var(--project-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .workflow-arrow {
+            text-align: center;
+            color: var(--project-accent);
+            font-size: 23px;
+        }
+
+        /* ARCHITECTURE */
+
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .architecture-card {
+            background: var(--project-card);
+            border: 1px solid var(--project-border);
+            padding: 28px 18px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .architecture-card .symbol {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .architecture-card h3 {
+            color: var(--project-accent);
+            margin-bottom: 10px;
+        }
+
+        .architecture-card p {
+            color: var(--project-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FEATURES */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            background: var(--project-card);
+            border: 1px solid var(--project-border);
+            border-radius: 9px;
+            padding: 24px;
+        }
+
+        .feature h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: var(--project-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .feature-icon {
+            color: var(--project-accent);
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        /* PROJECT STRUCTURE */
+
+        .structure-box {
+            background: #0e1410;
+            border: 1px solid var(--project-border);
+            border-radius: 10px;
+            padding: 28px;
+            overflow-x: auto;
+        }
+
+        .structure-box pre {
+            color: #dce5dd;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .structure-note {
+            color: var(--project-muted);
+            font-size: 13px;
+            margin-top: 18px;
+            line-height: 1.8;
+        }
+
+        /* LEARNING */
+
+        .learning-box {
+            background: linear-gradient(
+                135deg,
+                rgba(181,255,99,.10),
+                rgba(181,255,99,.02)
+            );
+            border: 1px solid rgba(181,255,99,.25);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .learning-box p {
+            color: var(--project-muted);
+            line-height: 1.9;
+        }
+
+        .project-footer {
+            padding: 35px 0;
+            border-top: 1px solid var(--project-border);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--project-muted);
+            font-size: 13px;
+        }
+
+        .project-footer a {
+            color: var(--project-accent);
+            text-decoration: none;
+        }
+
+        .reveal-project {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal-project.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width: 700px) {
+            .overview-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .architecture {
+                grid-template-columns: 1fr;
+            }
+
+            .project-hero {
+                padding: 75px 0 55px;
+            }
+
+            .project-hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .project-footer {
+                flex-direction: column;
+            }
+
+            .project-section {
+                padding: 55px 0;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+
+            .reveal-project {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="project-page">
+
+    <!-- NAVIGATION -->
+    <nav class="project-nav">
+        <a href="index.html" class="project-logo">NS.</a>
+
+        <a href="index.html" class="back-link">
+            ← Back to portfolio
+        </a>
+    </nav>
+
+
+    <!-- HERO -->
+    <header class="project-hero">
+
+        <div class="project-label">
+            SELECTED PROJECT / 01
+        </div>
+
+        <h1>
+            Bus Reservation
+            <span>System.</span>
+        </h1>
+
+        <p>
+            A desktop-based bus reservation application designed
+            to simplify bus management, passenger reservations,
+            seat selection and ticket handling through an integrated
+            JavaFX and MySQL system.
+        </p>
+
+        <div class="project-status">
+            ● ACADEMIC PROJECT · IN PROGRESS
+        </div>
+
+        <div class="tech-stack">
+            <span>Java</span>
+            <span>JavaFX</span>
+            <span>MySQL</span>
+            <span>Database Management</span>
+        </div>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">01 / INTRODUCTION</div>
+
+        <h2>About the project.</h2>
+
+        <p class="section-description">
+            The Bus Reservation System is an academic software
+            development project that aims to provide a convenient
+            way to manage bus reservations digitally.
+
+            The application is designed around two main user roles:
+            administrators and passengers. Each role has its own
+            responsibilities and access to relevant system features.
+        </p>
+
+        <div class="overview-grid">
+
+            <div class="info-card">
+                <h3>Problem Statement</h3>
+                <p>
+                    Manual reservation processes can make booking
+                    management, seat tracking and record maintenance
+                    difficult. This project aims to organize these
+                    operations through a centralized application.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Project Objective</h3>
+                <p>
+                    To develop a user-friendly reservation system
+                    that supports bus management, passenger bookings,
+                    seat selection and digital wallet functionality.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORKFLOW -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">02 / WORKFLOW</div>
+
+        <h2>How the system works.</h2>
+
+        <p class="section-description">
+            The system follows a role-based workflow. Administrators
+            manage the available bus information, while passengers
+            use the application to make reservations.
+        </p>
+
+        <div class="workflow">
+
+            <div class="workflow-step">
+                <div class="step-number">01</div>
+                <div>
+                    <h3>Registration / Login</h3>
+                    <p>
+                        Users register or log in to access their
+                        respective dashboards.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-step">
+                <div class="step-number">02</div>
+                <div>
+                    <h3>Role-Based Dashboard</h3>
+                    <p>
+                        The application provides separate
+                        functionality for administrators and passengers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-step">
+                <div class="step-number">03</div>
+                <div>
+                    <h3>Bus and Schedule Management</h3>
+                    <p>
+                        Administrators manage bus details, routes,
+                        schedules and fare information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-step">
+                <div class="step-number">04</div>
+                <div>
+                    <h3>Search and Seat Selection</h3>
+                    <p>
+                        Passengers browse available buses and select
+                        their preferred seats.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-step">
+                <div class="step-number">05</div>
+                <div>
+                    <h3>Booking and Wallet</h3>
+                    <p>
+                        Passengers proceed through the reservation
+                        process and use the wallet functionality.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-step">
+                <div class="step-number">06</div>
+                <div>
+                    <h3>Booking Confirmation and Ticket</h3>
+                    <p>
+                        The system records reservation details and
+                        provides ticket information.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARCHITECTURE -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">03 / ARCHITECTURE</div>
+
+        <h2>System architecture.</h2>
+
+        <p class="section-description">
+            The application is organized into three conceptual
+            layers that work together to process user operations
+            and manage reservation data.
+        </p>
+
+        <div class="architecture">
+
+            <div class="architecture-card">
+                <div class="symbol">🖥️</div>
+                <h3>Presentation Layer</h3>
+                <p>
+                    JavaFX provides the graphical user interface
+                    through which administrators and passengers
+                    interact with the application.
+                </p>
+            </div>
+
+            <div class="architecture-card">
+                <div class="symbol">⚙️</div>
+                <h3>Application Logic</h3>
+                <p>
+                    Java handles application operations such as
+                    authentication, reservation processing and
+                    business logic.
+                </p>
+            </div>
+
+            <div class="architecture-card">
+                <div class="symbol">🗄️</div>
+                <h3>Database Layer</h3>
+                <p>
+                    MySQL stores and manages application records
+                    such as users, buses and reservation information.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">04 / FEATURES</div>
+
+        <h2>Core functionalities.</h2>
+
+        <p class="section-description">
+            The system is designed with separate features for
+            administrators and passengers.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="feature-icon">01</div>
+                <h3>User Authentication</h3>
+                <p>
+                    Registration and login functionality for
+                    accessing the application.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">02</div>
+                <h3>Admin Dashboard</h3>
+                <p>
+                    Management of bus details, routes, schedules,
+                    fares and booking records.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">03</div>
+                <h3>Passenger Dashboard</h3>
+                <p>
+                    A dedicated interface for passengers to
+                    search buses and manage their reservations.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">04</div>
+                <h3>Seat Selection</h3>
+                <p>
+                    Seat selection functionality based on
+                    available seat information.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">05</div>
+                <h3>Wallet Management</h3>
+                <p>
+                    Wallet functionality for managing passenger
+                    wallet balance and reservation-related payments.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">06</div>
+                <h3>Booking Management</h3>
+                <p>
+                    Reservation records, booking history and
+                    ticket-related information.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STRUCTURE -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">05 / STRUCTURE</div>
+
+        <h2>Project organization.</h2>
+
+        <p class="section-description">
+            The project can be understood through its main
+            application components and database responsibilities.
+            The following is a conceptual structure, not an
+            exact listing of the source code packages.
+        </p>
+
+        <div class="structure-box">
+
+<pre>
+BusReservationSystem/
+│
+├── src/
+│   ├── authentication/
+│   │   ├── Login
+│   │   └── Registration
+│   │
+│   ├── admin/
+│   │   ├── Admin Dashboard
+│   │   ├── Bus Management
+│   │   ├── Route Management
+│   │   └── Fare Management
+│   │
+│   ├── passenger/
+│   │   ├── Passenger Dashboard
+│   │   ├── Bus Search
+│   │   ├── Seat Selection
+│   │   └── Booking
+│   │
+│   ├── wallet/
+│   │   └── Wallet Management
+│   │
+│   └── database/
+│       └── Database Connection
+│
+├── database/
+│   └── MySQL Database
+│
+└── README.md
+</pre>
+
+        </div>
+
+        <p class="structure-note">
+            Note: This diagram illustrates the conceptual
+            organization of the system. Actual package names,
+            classes and database tables may differ.
+        </p>
+
+    </section>
+
+
+    <!-- TECHNOLOGIES -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">06 / TECHNOLOGIES</div>
+
+        <h2>Technology stack.</h2>
+
+        <div class="overview-grid">
+
+            <div class="info-card">
+                <h3>Java</h3>
+                <p>
+                    Used for application logic and processing
+                    system operations.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>JavaFX</h3>
+                <p>
+                    Used to create the desktop graphical
+                    user interface.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>MySQL</h3>
+                <p>
+                    Used for storing and managing
+                    application data.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>JDBC</h3>
+                <p>
+                    Used for communication between the
+                    Java application and MySQL database,
+                    if configured in the project.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEARNING -->
+    <section class="project-section reveal-project">
+
+        <div class="section-number">07 / LEARNING</div>
+
+        <h2>What I'm learning.</h2>
+
+        <div class="learning-box">
+            <p>
+                Through this project, I'm developing practical
+                experience in Java application development,
+                JavaFX interface design, database connectivity
+                and software organization.
+
+                I'm also learning how to handle user roles,
+                reservation workflows and data management
+                in a desktop-based application.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="project-footer">
+
+        <span>
+            © <span id="project-year"></span> Nimesh Shrestha.
+        </span>
+
+        <a href="index.html">
+            Back to main portfolio ↑
+        </a>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+    // Dynamic year
+    document.getElementById("project-year").textContent =
+        new Date().getFullYear();
+
+
+    // Scroll reveal animation
+    const revealElements =
+        document.querySelectorAll(".reveal-project");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
+
+    }
+
+</script>
+
+</body>
+</html>
