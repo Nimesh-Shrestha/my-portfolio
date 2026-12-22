@@ -27,18 +27,26 @@ document.addEventListener("DOMContentLoaded", () => {
     ).matches;
 
 
-   // =====================================
-// 1. PRELOADER
-// =====================================
+   // ==========================================
+// 2. PRELOADER
+// ==========================================
 
-const preloader = document.getElementById("preloader");
+function hidePreloader() {
+    if (preloader) {
+        preloader.classList.add("hide");
+    }
+}
 
 if (preloader) {
-    window.addEventListener("load", () => {
-        setTimeout(() => {
-            preloader.classList.add("hide");
-        }, 3000);
-    });
+    if (document.readyState === "complete") {
+        setTimeout(hidePreloader, 3000);
+    } else {
+        window.addEventListener("load", () => {
+            setTimeout(hidePreloader, 3000);
+        }, {
+            once: true
+        });
+    }
 }
 
     // ==========================================
