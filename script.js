@@ -39,15 +39,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (preloader) {
         if (document.readyState === "complete") {
-            setTimeout(hidePreloader, 3000);
+            hidePreloader();
         } else {
-            window.addEventListener("load", () => {
-                setTimeout(hidePreloader, 3000);
-            }, {
+            window.addEventListener("load", hidePreloader, {
                 once: true
             });
         }
     }
+
+    
     // ==========================================
     // 3. CUSTOM CURSOR GLOW
     // ==========================================
