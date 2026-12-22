@@ -1492,3 +1492,37 @@ button {
 }
 .ambient { display: none; }
 html, body { overflow-x: clip; }
+
+/* PRELOADER LOADING BAR FIX */
+
+.preloader {
+    gap: 22px;
+}
+
+.loader-track {
+    display: block;
+    width: 180px;
+    height: 3px;
+    background: #282e27;
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-progress {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 10px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: loading 1.5s ease forwards;
+}
+
+.preloader p {
+    display: block;
+    visibility: visible;
+    margin-top: 3px;
+}
