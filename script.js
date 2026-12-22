@@ -31,22 +31,21 @@ document.addEventListener("DOMContentLoaded", () => {
 // 2. PRELOADER
 // ==========================================
 
+const preloader = document.getElementById("preloader");
+
 function hidePreloader() {
     if (preloader) {
         preloader.classList.add("hide");
     }
 }
 
-if (preloader) {
-    if (document.readyState === "complete") {
+// Wait until the page is fully loaded
+if (document.readyState === "complete") {
+    setTimeout(hidePreloader, 3000);
+} else {
+    window.addEventListener("load", () => {
         setTimeout(hidePreloader, 3000);
-    } else {
-        window.addEventListener("load", () => {
-            setTimeout(hidePreloader, 3000);
-        }, {
-            once: true
-        });
-    }
+    }, { once: true });
 }
 
     // ==========================================
