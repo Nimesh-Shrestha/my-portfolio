@@ -148,7 +148,10 @@ button {
 }
 
 .loader-logo {
-    font: 700 40px var(--font-heading);
+    font: 700 clamp(25px, 5vw, 40px) var(--font-heading);
+    letter-spacing: 4px;
+    text-align: center;
+    color: var(--text);
 }
 
 .loader-logo span,
